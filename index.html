@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WhatIf — Monte Carlo Decision Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">◫</span> WhatIf
+      <span class="tagline">Monte Carlo for business decisions</span>
+    </div>
+    <div class="actions">
+      <button id="btn-export">Export CSV</button>
+      <button id="btn-print">Print Report</button>
+      <div class="license">
+        <span class="nag" id="license-nag">Unlicensed — <a href="#">Buy $499</a></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- Left panel: Variables -->
+    <aside class="panel variables-panel">
+      <h2>Variables</h2>
+      <div class="variables-list" id="variables-list"></div>
+      <form id="add-variable-form" class="add-form">
+        <h3>Add Variable</h3>
+        <input type="text" id="var-name" placeholder="Name (letters only)" required>
+        <select id="var-dist">
+          <option value="uniform">Uniform</option>
+          <option value="normal">Normal</option>
+          <option value="triangular">Triangular</option>
+          <option value="fixed">Fixed (constant)</option>
+        </select>
+        <div class="dist-params" id="dist-params">
+          <!-- dynamic inputs based on distribution -->
+        </div>
+        <button type="submit">Add Variable</button>
+      </form>
+    </aside>
+
+    <!-- Center: Formula & Results -->
+    <section class="panel main-panel">
+      <h2>Model</h2>
+      <div class="formula-editor">
+        <label for="formula-input">Outcome formula (use variable names):</label>
+        <input type="text" id="formula-input" placeholder="e.g., revenue - costs" required>
+        <div class="hint">Supports + - * / ^ sqrt() log() max() min() if()</div>
+      </div>
+
+      <div class="controls">
+        <label>Iterations: <span id="iter-val">10000</span></label>
+        <input type="range" id="iterations" min="1000" max="50000" step="1000" value="10000">
+        <button id="btn-simulate" class="primary">Run Simulation</button>
+        <span class="status" id="status"></span>
+      </div>
+
+      <div class="results-area">
+        <div class="chart-row">
+          <div class="chart-container">
+            <canvas id="histogram"></canvas>
+            <p class="chart-label">Distribution of outcome</p>
+          </div>
+          <div class="stats-box">
+            <h3>Statistics</h3>
+            <table id="stats-table">
+              <tr><td>Mean</td><td id="stat-mean">—</td></tr>
+              <tr><td>Median (P50)</td><td id="stat-median">—</td></tr>
+              <tr><td>Std Dev</td><td id="stat-std">—</td></tr>
+              <tr><td>P10</td><td id="stat-p10">—</td></tr>
+              <tr><td>P90</td><td id="stat-p90">—</td></tr>
+              <tr><td>Probability of positive outcome</td><td id="stat-prob">—</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="chart-row">
+          <div class="chart-container">
+            <canvas id="tornado"></canvas>
+            <p class="chart-label">Sensitivity (which variables matter most)</p>
+          </div>
+          <div class="chart-container">
+            <canvas id="cumulative"></canvas>
+            <p class="chart-label">Cumulative probability</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
